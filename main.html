@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator frekwencji – frekwencja edu</title>
+  <meta name="description" content="Kalkulator frekwencji online. Szybko oblicz procent obecności na zajęciach. Narzędzie pomocne dla uczniów i studentów korzystających z frekwencja edu.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    label {
+      font-size: 14px;
+      display: block;
+      margin-top: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Kalkulator frekwencji</h1>
+
+    <p>
+      <strong>Kalkulator frekwencji</strong> umożliwia szybkie obliczenie procentu obecności
+      na zajęciach. Narzędzie jest przydatne dla uczniów i studentów korzystających
+      z systemów takich jak <strong>frekwencja edu</strong>.
+    </p>
+
+    <label for="total">Łączna liczba zajęć</label>
+    <input type="number" id="total" min="1" placeholder="np. 30">
+
+    <label for="present">Liczba obecności</label>
+    <input type="number" id="present" min="0" placeholder="np. 24">
+
+    <button onclick="calculate()">Oblicz frekwencję</button>
+
+    <div class="result" id="result"></div>
+
+    <p style="margin-top:20px;">
+      Sprawdź, czy spełniasz wymagany procent obecności i kontroluj swoją
+      <strong>frekwencję edu</strong> bez logowania do dziennika.
+    </p>
+  </div>
+
+  <script>
+    function calculate() {
+      const total = document.getElementById('total').value;
+      const present = document.getElementById('present').value;
+      const result = document.getElementById('result');
+
+      if (total > 0 && present >= 0 && present <= total) {
+        const percent = ((present / total) * 100).toFixed(2);
+        result.textContent = "Twoja frekwencja wynosi: " + percent + "%";
+      } else {
+        result.textContent = "Wprowadź poprawne dane.";
+      }
+    }
+  </script>
+
+</body>
+</html>
